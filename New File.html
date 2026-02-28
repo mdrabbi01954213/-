@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝗧𝗦  𝗢𝗙𝗙𝗜𝗖𝗜𝗔𝗟 𝗔𝗜  𝗛𝗔𝗖𝗞</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Arial', sans-serif; }
+        #site-frame { width: 100%; height: 100%; border: none; }
+
+        /* ১. প্রিমিয়াম এআই বক্স (ড্রোন ডিজাইন) */
+        #ai-drone-box {
+            position: fixed; top: 15%; left: 50%; transform: translateX(-50%);
+            width: 130px; height: 130px; z-index: 1000000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: move; touch-action: none; filter: drop-shadow(0 0 15px #00f2ff);
+        }
+
+        /* ২. রংধনু পাখা (Rainbow Wings) */
+        .wing {
+            position: absolute; width: 40px; height: 6px;
+            background: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red);
+            background-size: 200% auto; border-radius: 10px;
+            animation: spin 0.05s linear infinite, rainbowMove 2s linear infinite;
+        }
+        .w1 { top: 0; left: 0; }
+        .w2 { top: 0; right: 0; }
+        .w3 { bottom: 45px; left: 0; }
+        .w4 { bottom: 45px; right: 0; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes rainbowMove { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+        /* ৩. এআই কোর (বক্স বডি) */
+        #ai-core {
+            width: 80px; height: 45px; background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #00f2ff; border-radius: 12px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10; box-shadow: inset 0 0 10px #00f2ff;
+        }
+
+        /* ৪. সিগনাল টেক্সট (BIG/SMALL) */
+        #signal-display {
+            font-size: 22px; font-weight: 900; color: #fff;
+            text-shadow: 0 0 10px #00f2ff, 0 0 20px #ff0055;
+            display: none; /* পাসওয়ার্ডের আগে লুকানো থাকবে */
+        }
+
+        /* ৫. বক্সের ভিতরের পাসওয়ার্ড ইনপুট */
+        #pass-input-inside {
+            width: 60px; background: transparent; border: 1px solid #ff0055;
+            color: #00f2ff; font-size: 10px; text-align: center; border-radius: 4px;
+        }
+
+        /* ৬. টাইম ডিসপ্লে (৩০ সেকেন্ড এবং ২ ঘণ্টা) */
+        .time-label {
+            font-size: 9px; color: #00ff88; font-weight: bold; margin-top: 2px;
+        }
+        #reload-timer { color: #ffcc00; font-size: 8px; }
+
+        /* ৭. প্রিমিয়াম এনিমেশন */
+        .pulse { animation: pulseAnim 1.5s infinite; }
+        @keyframes pulseAnim { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- এখানে আপনার দেওয়া নতুন ওয়েবসাইট লিংকটি অ্যাড করা হয়েছে -->
+    <iframe id="site-frame" src="http://www.hgnice14.com/#/register?invitationCode=646471684148"></iframe>
+
+    <div id="ai-drone-box" class="pulse">
+        <div class="wing w1"></div>
+        <div class="wing w2"></div>
+        <div class="wing w3"></div>
+        <div class="wing w4"></div>
+        
+        <div id="ai-core">
+            <div id="login-area">
+                <input type="password" id="pass-input-inside" placeholder="PASS">
+                <button onclick="verifyPass()" style="font-size:8px; background:#00f2ff; border:none; margin-top:3px; cursor:pointer;">OK</button>
+            </div>
+
+            <div id="signal-display">WAIT</div>
+            <div id="timer-area" style="display:none; text-align:center;">
+                <div class="time-label">00:<span id="sec-30">30</span></div>
+                <div id="reload-timer">Next Reload: 02:00:00</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ১. পাসওয়ার্ড ভেরিফিকেশন (বক্সের ভিতরেই)
+        function verifyPass() {
+            const p = document.getElementById('pass-input-inside').value;
+            if (p === "sayed666") { // আপনার নতুন পাসওয়ার্ড
+                document.getElementById('login-area').style.display = 'none';
+                document.getElementById('signal-display').style.display = 'block';
+                document.getElementById('timer-area').style.display = 'block';
+                startAnalysis();
+            } else {
+                alert("Wrong Key!");
+            }
+        }
+
+        // ২. ড্রোন ড্র্যাগিং (মুভমেন্ট)
+        const drone = document.getElementById('ai-drone-box');
+        let x=0, y=0, sx, sy, active=false;
+        drone.addEventListener("touchstart", (e) => { sx=e.touches[0].clientX-x; sy=e.touches[0].clientY-y; active=true; });
+        document.addEventListener("touchend", () => active=false);
+        document.addEventListener("touchmove", (e) => {
+            if(!active) return;
+            x = e.touches[0].clientX-sx; y = e.touches[0].clientY-sy;
+            drone.style.transform = `translate3d(${x}px, ${y}px, 0) translateX(-50%)`;
+        });
+
+        // ৩. ২ ঘণ্টা রিলোড এবং ৩০ সেকেন্ড সিগনাল সিঙ্ক
+        let reloadTime = 2 * 60 * 60; // ২ ঘণ্টা সেকেন্ডে
+
+        function startAnalysis() {
+            const sig = document.getElementById('signal-display');
+            const sec30 = document.getElementById('sec-30');
+            const relText = document.getElementById('reload-timer');
+
+            setInterval(() => {
+                const now = new Date();
+                const seconds = now.getSeconds();
+                
+                // AmarClub 30s Sync
+                let timeLeft = (seconds < 30) ? 30 - seconds : 60 - seconds;
+                sec30.innerText = timeLeft.toString().padStart(2, '0');
+
+                // ২ সেকেন্ড এনালাইসিস রিলোড (২৮-৩০ সেকেন্ডের মধ্যে)
+                if (timeLeft >= 28) {
+                    sig.innerText = "CHIPS";
+                    sig.style.color = "#ffcc00";
+                } else if (sig.innerText === "CHIPS" || sig.innerText === "WAIT") {
+                    const res = Math.random() > 0.5 ? "BIG" : "SMALL";
+                    sig.innerText = res;
+                    sig.style.color = (res === "BIG") ? "#00f2ff" : "#ff0055";
+                }
+
+                // ২ ঘণ্টার মাস্টার রিলোড টাইমার
+                if (reloadTime > 0) {
+                    reloadTime--;
+                    let h = Math.floor(reloadTime / 3600);
+                    let m = Math.floor((reloadTime % 3600) / 60);
+                    let s = reloadTime % 60;
+                    relText.innerText = `Next Reload: ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                } else {
+                    location.reload(); // ২ ঘণ্টা পর অটো রিলোড
+                }
+
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
